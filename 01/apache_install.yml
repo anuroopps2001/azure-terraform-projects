@@ -1,0 +1,24 @@
+---
+- name: Configure apache web servers
+  hosts: all
+  become: true
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install apache2
+      ansible.builtin.apt:
+        name: apache2
+        state: latest
+
+    - name: Create a custom index.html with the hostname
+      ansible.builtin.shell: |
+        echo "h1>Welcome to Apache on Azure!</h1><p>Served from: $(hostname)</p>" > /var/www/html/index.html
+
+    - name: Ensure the apache2 server is started and enabled
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true

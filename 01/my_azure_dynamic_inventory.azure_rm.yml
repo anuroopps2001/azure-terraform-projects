@@ -1,0 +1,15 @@
+# this dynamic inventory file name must end with "azure_rm.yml"
+plugin: azure.azcollection.azure_rm
+auth_source: cli
+include_vmss_resource_groups:
+  - appgateway-vmss-rg  # Your Resource Group Name
+
+# This groups your VMs by their Scale Set Name
+keyed_groups:
+  - prefix: vmss
+    key: virtual_machine_scale_set
+
+
+# This ensures we use the Private IP to connect from the Jumpbox
+hostvar_expressions:
+  ansible_host: private_ipv4_addresses | first
